@@ -289,7 +289,7 @@ if(D.moedas?.length){
   const L=D.moedas.map(m=>({...m,p:m.valor?(m.valor/m.base-1)*100:null})).sort((a,b)=>(b.p??-1e9)-(a.p??-1e9));
   $('moel').innerHTML=L.map(m=>'<div><b>'+esc(m.nome)+'</b>'+(m.valor?'<span>'+Number(m.valor).toLocaleString('pt-BR',{style:'currency',currency:'BRL',minimumFractionDigits:m.valor>1000?0:2,maximumFractionDigits:m.valor>1000?0:4})+'</span><span class="v '+(m.p>=0?'sobe':'cai')+'">'+(m.p>=0?'+ ':'− ')+Math.abs(m.p).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%</span><small>'+esc(m.em)+'</small>':'<span></span><span></span><small>Aguardando a próxima atualização</small>')+'</div>').join('');
 }
-$('ref').textContent=D.nota+' Não se atualizam sozinhas: edite aqui quando mudarem.';
+$('ref').textContent=D.nota+' São atualizadas em dias úteis, à noite. O que você editar aqui vale só neste navegador, até a próxima atualização das taxas.';
 function abrir(d){
   if(!d?.f){try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(d?.f)d.f.data=hoje()}
   if(d?.f&&Array.isArray(d.ofs)){const b=base();if(!d.v2){for(const o of d.ofs)if(o.t==='tesouro')o.s??=o.i==='ipca'?7:3;d.ofs.push(...b.ofs.filter(o=>abaDe(o)!=='baixo'&&o.t!=='tesouro'))}st={v2:1,modo:['bolsa','empresas'].includes(d.modo)?d.modo:'risco',e:{...b.e,...d.e},b:{...B0,...d.b},aba:ABAS[d.aba]?d.aba:'baixo',ref:REF.data,f:{...b.f,...d.f},ofs:d.ofs};if(d.ref!==REF.data)for(const i of['cdi','selic','ipca','poup'])st.f[i]=b.f[i];if(d.ref!==REF.data)for(const o of st.ofs)if(D.tesouro[o.n])o.r=D.tesouro[o.n]}
