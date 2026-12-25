@@ -14,6 +14,8 @@ window.DADOS={
     {nome:'Libra esterlina', codigo:'GBP', valor:null, em:'', base:7.4112},
     {nome:'Bitcoin', codigo:'BTC', valor:274104, em:'24/12/2026', base:482257.02}
   ],
+  // juros dos títulos do Tesouro americano, em % ao ano, em dólar
+  eua:{a1:4.73, a2:4.84, a5:4.85, em:'22/12/2026'},
   // r = % do CDI; c = dias até poder resgatar; min = aplicação mínima em R$; em = mês em que a taxa foi vista
   bancos:[
     {banco:'Sofisa Direto', t:'cdb', nome:'CDB resgate diário', r:105, c:0, min:1, em:'dez/2026'},

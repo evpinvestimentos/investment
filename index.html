@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EVP Simulador de Investimentos</title>
-<meta name="claude:search" content="Simulador de investimentos em português. A pessoa informa valor, prazo e data e compara investimentos em três abas: baixo risco por rendimento líquido, médio e alto risco por faixa de resultado e chance de perda. A parte Bolsa calcula o preço em que uma ação empata com o CDI e testa quedas e altas. A parte Empresas avalia empresas da bolsa em cinco perguntas, com gráfico de preço e comparação entre elas, com filtro de dívida tributária. A parte Bancos põe dois bancos lado a lado em rendimento, solidez e reclamações. Também lista moedas pela variação no ano. Taxas e ofertas são editáveis. Fundo azul-escuro com barras claras; também é uma calculadora ou comparador de investimentos.">
+<meta name="claude:search" content="Simulador de investimentos em português. A pessoa informa valor, prazo e data e compara investimentos em três abas: baixo risco por rendimento líquido, médio e alto risco por faixa de resultado e chance de perda. A parte Bolsa calcula o preço em que uma ação empata com o CDI e testa quedas e altas. A parte Empresas avalia empresas da bolsa em cinco perguntas, com gráfico de preço e comparação entre elas, com filtro de dívida tributária. A parte Exterior mostra o efeito do dólar, do IOF e do imposto em um investimento fora do Brasil. A parte Bancos põe dois bancos lado a lado em rendimento, solidez e reclamações. Também lista moedas pela variação no ano. Taxas e ofertas são editáveis. Fundo azul-escuro com barras claras; também é uma calculadora ou comparador de investimentos.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2222%22%20fill%3D%22%23071c31%22/%3E%3Cg%20transform%3D%22translate%2811%209%29%20scale%28.78%29%22%3E%3Cpath%20fill%3D%22%234f9fd6%22%20d%3D%22M12%2090V78.0Q23.0%2077.8%2034%2073.6V90Z%22/%3E%3Cpath%20fill%3D%22%238fd3ff%22%20d%3D%22M39%2090V71.6Q50.0%2066.6%2061%2058.0V90Z%22/%3E%3Cpath%20fill%3D%22%23ffffff%22%20d%3D%22M66%2090V54.0Q77.0%2044.7%2088%2032.0V90Z%22/%3E%3Ccircle%20cx%3D%2239%22%20cy%3D%2233%22%20r%3D%2213%22%20fill%3D%22%23ff5c8a%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap">
 <style>
@@ -21,8 +21,8 @@ button{width:auto;cursor:pointer;background:var(--sky);color:#0a2540;font-weight
 </style></head><body>
 <style>.marca{display:flex;align-items:center;gap:16px;margin-bottom:22px}.marca h1{margin:0}.logo{width:76px;height:76px;flex:none}</style>
 <header><div class="marca"><svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#071c31"/><g transform="translate(11 9) scale(.78)"><path fill="#4f9fd6" d="M12 90V78.0Q23.0 77.8 34 73.6V90Z"/><path fill="#8fd3ff" d="M39 90V71.6Q50.0 66.6 61 58.0V90Z"/><path fill="#ffffff" d="M66 90V54.0Q77.0 44.7 88 32.0V90Z"/><circle cx="39" cy="33" r="13" fill="#ff5c8a"/></g></svg><h1>EVP Simulador de Investimentos</h1></div>
-<style>.modo{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}.modo button{flex:1 1 120px;background:#071c31;color:#fff;border:1px solid #5a7f9f;font-weight:400;padding-inline:8px}.modo button[aria-pressed=true]{background:var(--sky);color:#0a2540;font-weight:600}[hidden]{display:none!important}</style>
-<div class="modo"><button type="button" id="m-risco" data-modo="risco">Por risco</button><button type="button" id="m-bancos" data-modo="bancos">Bancos</button><button type="button" id="m-empresas" data-modo="empresas">Empresas</button><button type="button" id="m-bolsa" data-modo="bolsa">Bolsa</button></div>
+<style>.modo{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}.modo button{flex:1 1 92px;background:#071c31;color:#fff;border:1px solid #5a7f9f;font-weight:400;padding-inline:8px}.modo button[aria-pressed=true]{background:var(--sky);color:#0a2540;font-weight:600}[hidden]{display:none!important}</style>
+<div class="modo"><button type="button" id="m-risco" data-modo="risco">Por risco</button><button type="button" id="m-bancos" data-modo="bancos">Bancos</button><button type="button" id="m-empresas" data-modo="empresas">Empresas</button><button type="button" id="m-bolsa" data-modo="bolsa">Bolsa</button><button type="button" id="m-exterior" data-modo="exterior">Exterior</button></div>
 <div id="comp">
 <div class="grid">
 <label>Valor (R$)<input id="valor" type="number" min="1" step="100" inputmode="decimal"></label>
@@ -76,6 +76,25 @@ textarea{font:inherit;width:100%;min-height:96px;border-radius:6px;border:1px so
 <div class="acts"><button type="button" id="esim">Simular na Bolsa</button><button type="button" id="edel" style="background:transparent;color:#fff;border:1px solid #5a7f9f">Remover empresa</button></div>
 <p class="soft" id="efon" style="margin-top:16px"></p>
 <h2 style="margin-top:32px">Comparar empresas</h2><label style="max-width:360px;margin-bottom:12px">Comparar por<select id="ecri"><option value="fiscal">Dívida e disputa fiscal, em meses de lucro</option><option value="pl">Preço: quantas vezes o lucro anual</option><option value="caixa">Caixa gerado para cada R$ 100 de lucro</option><option value="cresce">Crescimento do lucro no trimestre</option></select></label><div id="eran"></div><p class="soft" id="enot"></p></section>
+<section id="ext" style="background:var(--up)" hidden>
+<h2>Investir fora do Brasil</h2><p class="soft" id="xn"></p>
+<div class="grid" style="margin-bottom:22px">
+<label>Investimento<select id="xt"><option value="a1">Tesouro americano, 1 ano</option><option value="a2">Tesouro americano, 2 anos</option><option value="a5">Tesouro americano, 5 anos</option><option value="conta">Dólar parado na conta</option><option value="acoes">Ações americanas (você define)</option></select></label>
+<label>Rendimento em dólar (% ao ano)<input id="xr" type="number" step="0.01"></label>
+<label>Dólar hoje (R$)<input id="xd" type="number" min="0.01" step="0.0001" inputmode="decimal"></label>
+<label>Custo do câmbio, por conversão (%)<input id="xs" type="number" min="0" step="0.01" inputmode="decimal"></label>
+</div>
+<div class="alvos" id="xa" aria-live="polite"></div>
+<h2>E se o dólar mudar?</h2><div id="xc"></div><p class="soft" id="xo"></p>
+<h2 style="margin-top:28px">Para onde vai cada parte</h2><p class="soft">Conta com o dólar no mesmo preço no fim do prazo.</p><div id="xp"></div>
+<h2 style="margin-top:28px">Antes de mandar dinheiro para fora</h2>
+<p><strong>IOF:</strong> 1,1% quando a remessa é para investir e 3,5% quando é para deixar em conta. Na volta, 0,38%. Confira a finalidade no contrato de câmbio.</p>
+<p><strong>Imposto:</strong> 15% sobre o ganho, pago na declaração anual. A alta do dólar também conta como ganho, e não há isenção para valores pequenos.</p>
+<p><strong>Dividendos de ações americanas:</strong> os Estados Unidos ficam com 30% antes de o dinheiro chegar.</p>
+<p><strong>Herança:</strong> bens nos Estados Unidos acima de US$ 60 mil podem pagar imposto de herança lá.</p>
+<p><strong>Garantia:</strong> não há FGC. O Tesouro americano é garantido pelo governo dos Estados Unidos, em dólar.</p>
+<p><strong>Sem mandar dinheiro para fora:</strong> ETFs e BDRs negociados na bolsa brasileira também acompanham ativos do exterior, em reais e sem essa remessa. Eles seguem as regras de imposto da bolsa daqui.</p>
+</section>
 <section id="bolsa" style="background:var(--up)" hidden><div id="hora"><span id="htx"></span><button type="button" id="conf">Conferi agora, o preço é esse</button></div><div class="alvos" id="alvos" aria-live="polite"></div><h2>E se o preço mudar?</h2><div id="cens"></div><p class="soft" id="bnota"></p></section>
 <section id="res" role="tabpanel" aria-live="polite"><div id="win"></div><div id="rank"></div><div id="out"></div></section>
 <style>
@@ -119,6 +138,7 @@ textarea{font:inherit;width:100%;min-height:96px;border-radius:6px;border:1px so
 <p>O retorno médio começa igual ao CDI para não supor ganho extra, e a oscilação anual é uma aproximação de partida. Você pode mudar as duas.</p>
 <p>Imposto nessas abas: debênture incentivada é isenta; fundo multimercado segue a tabela regressiva (o come-cotas não entra na conta); ETF paga 15%; ações pagam 15%, com isenção em vendas de até R$ 20 mil no mês; bitcoin em corretora nacional paga 15%, com isenção em vendas de até R$ 35 mil no mês. Em fundo imobiliário, a conta trata o retorno médio como renda isenta e cobra 20% do que passar dele.</p>
 <p>Debêntures, fundos, ações e criptomoedas não têm FGC.</p>
+<p>Em Exterior, o valor em reais paga o custo do câmbio e o IOF na ida, rende em dólar e paga custo e 0,38% de IOF na volta. O imposto é de 15% sobre a diferença entre o valor final e o inicial, convertidos pela cotação, sem descontar custos. No dólar parado, a conta usa IOF de 3,5%. Corretagem não entra.</p>
 <p>Em Bancos, o Índice de Basileia mostra quanto capital próprio o banco tem para cobrir perdas: maior é melhor, mas diferenças pequenas dizem pouco. As reclamações são as que o Banco Central considerou procedentes, sobre qualquer serviço do banco, não só investimentos.</p>
 <p>Em Empresas, os sinais usam limites de estudo, não regras oficiais. Caixa: bom a partir de 100% do lucro, alerta abaixo de 70%. Dívida líquida: alerta acima de 3,5 vezes o EBITDA. Preço: alerta acima de 25 vezes o lucro. Bancos têm balanço diferente, e as perguntas de caixa e dívida não servem para eles.</p>
 <p>Disputa fiscal não é dívida confirmada: é o valor que a empresa pode ter de pagar se perder. A soma junta provisões, disputas de perda possível e parcelamentos.</p>
@@ -127,7 +147,7 @@ textarea{font:inherit;width:100%;min-height:96px;border-radius:6px;border:1px so
 <script src="dados.js"></script>
 <script>
 {
-const D=window.DADOS||{data:'23/12/2026',nota:'O arquivo dados.js não foi encontrado; estas são as taxas de 23/12/2026.',cdi:13.65,selic:13.65,ipca:5.38,poup:.6697,tesouro:{},empresas:[],moedas:[],bancos:[],perfilBancos:{}};
+const D=window.DADOS||{data:'23/12/2026',nota:'O arquivo dados.js não foi encontrado; estas são as taxas de 23/12/2026.',cdi:13.65,selic:13.65,ipca:5.38,poup:.6697,tesouro:{},empresas:[],moedas:[],bancos:[],perfilBancos:{},eua:{a1:4.73,a2:4.84,a5:4.85,em:'22/12/2026'}};
 const REF={data:D.data,cdi:D.cdi,selic:D.selic,ipca:D.ipca,poup:D.poup};
 const TIPOS={cdb:'CDB',lci:'LCI/LCA',selic:'Tesouro Selic',tesouro:'Tesouro (outros)',poup:'Poupança',deb:'Debênture incentivada',mult:'Fundo multimercado',fii:'Fundo imobiliário',etf:'ETF',acao:'Ações',cripto:'Criptomoeda'};
 const ABAS={baixo:['cdb','lci','selic','poup'],medio:['tesouro','deb','mult','fii'],alto:['etf','acao','cripto']};
@@ -152,7 +172,7 @@ const BIDS=['bn','bt','bp','bq','bd','bc','ba','bpg','bj'],B0={bn:'Ação de exe
 for(const o of OFS)if(D.tesouro[o.n])o.r=D.tesouro[o.n];
 const $=i=>document.getElementById(i),KEY='simulador-v1',IDS=['valor','prazo','data','cen','cdi','selic','ipca','poup','liq'];
 const pad=n=>String(n).padStart(2,'0'),hoje=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
-const base=()=>({v2:1,banco:'',b1:'Bradesco',b2:'Sofisa Direto',cri:'rende',modo:'risco',e:{cri:'fiscal',sel:D.empresas[0]?.id||'',lim:1,minhas:[],notas:{}},b:{...B0},aba:'baixo',ref:REF.data,f:{valor:5000,prazo:365,data:hoje(),cen:0,cdi:REF.cdi,selic:REF.selic,ipca:REF.ipca,poup:REF.poup,liq:false},ofs:OFS.map(o=>({...o}))});
+const base=()=>({v2:1,x:{xt:'a1',xr:'',xd:'',xs:1.5},banco:'',b1:'Bradesco',b2:'Sofisa Direto',cri:'rende',modo:'risco',e:{cri:'fiscal',sel:D.empresas[0]?.id||'',lim:1,minhas:[],notas:{}},b:{...B0},aba:'baixo',ref:REF.data,f:{valor:5000,prazo:365,data:hoje(),cen:0,cdi:REF.cdi,selic:REF.selic,ipca:REF.ipca,poup:REF.poup,liq:false},ofs:OFS.map(o=>({...o}))});
 const brl=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),pct=n=>n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const IOF=[96,93,90,86,83,80,76,73,70,66,63,60,56,53,50,46,43,40,36,33,30,26,23,20,16,13,10,6,3];
@@ -299,11 +319,31 @@ function rankEmp(sel){
   $('enot').textContent={fiscal:'Quanto menor, melhor. Disputa não é dívida confirmada.',pl:'Barato demais também pode ser aviso: o mercado pode esperar queda do lucro.',caixa:'Perto ou acima de R$ 100 é bom sinal.',cresce:'Um trimestre só não mostra tendência. Rosa é queda.'}[k]+(corte?' A maior barra foi cortada para caber.':'')+' Toque no nome para abrir a empresa.';
 }
 function formEmp(){const c=atual();$('eform').innerHTML=c&&st.e.minhas.includes(c)?'<p class="soft">Valores em R$ milhões, tirados do balanço.</p><div class="grid">'+CAMPOS.map(([k,l,t])=>'<label>'+l+'<input id="x-'+k+'" data-c="'+k+'" '+(t?'maxlength="120"':'type="number" step="any"')+' value="'+esc(c[k]??'')+'"></label>').join('')+'</div>':''}
+const usdHoje=()=>(D.moedas||[]).find(m=>m.codigo==='USD')||{},taxaX=()=>st.x.xr!==''?+st.x.xr:{conta:0,acoes:(D.eua||{}).a5}[st.x.xt]??(D.eua||{})[st.x.xt]??0,dolarX=()=>st.x.xd!==''?+st.x.xd:usdHoje().valor;
+function contaExt(fx){
+  const V=+st.f.valor,a=st.f.prazo/365,p=dolarX(),sp=(+st.x.xs||0)/100,iof=st.x.xt==='conta'?.035:.011,u0=V/(p*(1+sp)*(1+iof)),u1=u0*(1+taxaX()/100)**a,pf=p*(1+fx);
+  const ganho=u1*pf-u0*p,ir=Math.max(0,ganho)*.15,volta=u1*pf*(1-(1-sp)*(1-.0038)),liq=u1*pf-volta-ir-V;
+  return{u0,u1,ir,liq,ida:V-u0*p,volta,juros:(u1-u0)*p};
+}
+function verExt(){
+  const U=usdHoje(),e=$('xr');
+  for(const i of['xt','xs'])if(document.activeElement!==$(i))$(i).value=st.x[i];
+  if(document.activeElement!==e)e.value=taxaX();if(document.activeElement!==$('xd'))$('xd').value=dolarX()||'';
+  $('xn').textContent='Usa o valor e o prazo do topo. '+(st.x.xd===''&&U.valor?'Dólar pela PTAX de '+U.em+'. ':'')+'Juros americanos de '+((D.eua||{}).em||'data não informada')+'.'+(st.x.xt==='acoes'?' Em ações não há rendimento garantido: o número é só uma hipótese sua.':'');
+  if(!(+st.f.valor>0&&dolarX()>0)){$('xa').textContent='Informe o valor e o dólar para calcular.';$('xc').innerHTML=$('xp').innerHTML=$('xo').textContent='';return}
+  const cdb=calc({t:'cdb',i:'cdi',r:100,c:0},st.f).liq,acha=T=>{let a=-.99,b=20;for(let i=0;i<90;i++){const m=(a+b)/2;contaExt(m).liq<T?a=m:b=m}return(a+b)/2},p=dolarX(),q=acha(cdb),z=acha(0),pc=n=>(n<0?'− ':'+ ')+pct(Math.abs(n*100));
+  $('xa').innerHTML='<div>Para empatar com um CDB de 100% do CDI, o dólar precisa chegar a<b>'+brl(p*(1+q))+'</b><span class="soft">'+pc(q)+' no prazo todo</span></div><div>Para não perder dinheiro, o dólar precisa ficar em<b>'+brl(p*(1+z))+'</b><span class="soft">'+pc(z)+' no prazo todo</span></div>';
+  const cs=[-20,-10,0,10,20,30].map(c=>({c,l:contaExt(c/100).liq})),mi0=Math.min(0,...cs.map(o=>o.l)),mx=Math.max(1,...cs.map(o=>o.l),cdb),w=mx-mi0,zz=-mi0/w*100;
+  $('xc').innerHTML=cs.map(o=>'<div class="row"><div class="top"><strong>'+(o.c?(o.c<0?'Cai ':'Sobe ')+Math.abs(o.c)+'%':'Fica igual')+' <span class="soft">'+brl(p*(1+o.c/100))+'</span></strong><span>'+sinal(o.l)+(o.l>cdb?' · ganha do CDB':'')+'</span></div><div class="fx"><i class="'+(o.l<0?'p':'g')+'" style="left:'+(o.l<0?(o.l-mi0)/w*100:zz)+'%;width:'+Math.abs(o.l)/w*100+'%"></i><i class="z" style="left:min('+zz+'%,calc(100% - 2px))"></i></div></div>').join('');
+  $('xo').textContent='Resultado já com câmbio, IOF e imposto. No mesmo prazo, o CDB renderia '+brl(cdb)+' líquidos.';
+  const k=contaExt(0);
+  $('xp').innerHTML=[['Você manda',brl(+st.f.valor)],['Custo e IOF na ida','− '+brl(k.ida)],['Chega lá','US$ '+k.u0.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})],['Rendimento em dólar, convertido','+ '+brl(k.juros)],['Custo e IOF na volta','− '+brl(k.volta)],['Imposto de 15%','− '+brl(k.ir)],['Volta para você',brl(+st.f.valor+k.liq)]].map(([a,b])=>'<div class="row"><div class="top"><span>'+a+'</span><strong>'+b+'</strong></div></div>').join('');
+}
 function modo(){
   const bo=st.modo!=='risco';
-  for(const i of['abas','res','sofs'])$(i).hidden=bo;$('comp').hidden=bo&&st.modo!=='bancos';$('lliq').hidden=st.modo==='bancos';for(const i of['fbolsa','bolsa'])$(i).hidden=st.modo!=='bolsa';$('emp').hidden=st.modo!=='empresas';
-  for(const i of['risco','bancos','empresas','bolsa'])$('m-'+i).setAttribute('aria-pressed',st.modo===i);
-  verBancos();if(st.modo==='bolsa')verBolsa();if(st.modo==='empresas'){verEmp();formEmp()}else{gAtual='';$('graf').textContent=''}
+  for(const i of['abas','res','sofs'])$(i).hidden=bo;$('comp').hidden=bo&&!['bancos','exterior'].includes(st.modo);$('lliq').hidden=bo;$('ext').hidden=st.modo!=='exterior';for(const i of['fbolsa','bolsa'])$(i).hidden=st.modo!=='bolsa';$('emp').hidden=st.modo!=='empresas';
+  for(const i of['risco','bancos','empresas','bolsa','exterior'])$('m-'+i).setAttribute('aria-pressed',st.modo===i);
+  verBancos();if(st.modo==='exterior')verExt();if(st.modo==='bolsa')verBolsa();if(st.modo==='empresas'){verEmp();formEmp()}else{gAtual='';$('graf').textContent=''}
 }
 function porB(){for(const i of BIDS)$(i).type==='checkbox'?$(i).checked=!!st.b[i]:$(i).value=st.b[i]}
 function resumoBanco(n){
@@ -337,7 +377,7 @@ function salvar(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
 function tudo(){por();porB();lista();ver();modo()}
 for(const i of BIDS)$(i).addEventListener('input',()=>{st.b[i]=$(i).type==='checkbox'?$(i).checked:$(i).value;if(i==='bp')st.b.em=Date.now();verBolsa();salvar()});
 $('conf').addEventListener('click',()=>{st.b.em=Date.now();verBolsa();salvar()});
-for(const i of['risco','bancos','empresas','bolsa'])$('m-'+i).addEventListener('click',()=>{st.modo=i;modo();salvar()});
+for(const i of['risco','bancos','empresas','bolsa','exterior'])$('m-'+i).addEventListener('click',()=>{st.modo=i;modo();salvar()});
 const nota=(k,v)=>{const c=atual();if(c){st.e.notas[c.id]={...st.e.notas[c.id],[k]:v};verEmp();salvar()}};
 $('ecri').addEventListener('change',()=>{st.e.cri=$('ecri').value;rankEmp(atual());salvar()});
 $('eran').addEventListener('click',e=>{const id=e.target.dataset.emp;if(!id)return;st.e.sel=id;verEmp();formEmp();salvar();$('emp').scrollIntoView()});
@@ -351,8 +391,9 @@ $('esim').addEventListener('click',()=>{const c=atual();st.b={...st.b,bn:c.codig
 for(const[i,k]of[['ba1','b1'],['ba2','b2'],['bcri','cri']])$(i).addEventListener('change',()=>{st[k]=$(i).value;verDuo();salvar()});
 $('bsel').addEventListener('change',()=>{st.banco=$('bsel').value;verBancos();salvar()});
 $('blis').addEventListener('click',e=>{const k=e.target.dataset.cmp;if(k===undefined)return;const x=D.bancos[k],n=x.banco+' · '+x.nome;if(st.ofs.some(o=>o.n===n)){$('bmsg').textContent=n+' já está na comparação, na tela Por risco.';return}st.ofs.push({n,t:x.t,i:'cdi',r:x.r,c:x.c});lista();ver();salvar();$('bmsg').textContent=n+' entrou na comparação, na tela Por risco.'});
+for(const i of['xt','xr','xd','xs'])$(i).addEventListener('input',()=>{st.x[i]=$(i).value;if(i==='xt')st.x.xr='';verExt();salvar()});
 const relogio=setInterval(()=>{if(st.modo==='bolsa')verBolsa()},60000);
-for(const i of IDS)$(i).addEventListener('input',()=>{ler();ver();if(st.modo==='bolsa')verBolsa();salvar()});
+for(const i of IDS)$(i).addEventListener('input',()=>{ler();ver();if(st.modo==='bolsa')verBolsa();if(st.modo==='exterior')verExt();salvar()});
 $('ofs').addEventListener('input',e=>{const p=e.target.dataset.p,b=e.target.closest('.of');if(!p||!b)return;const o=st.ofs[b.dataset.k];o[p]=p==='r'&&e.target.value===''&&st.aba!=='baixo'?'':'rcs'.includes(p)?+e.target.value:e.target.value;if(p==='t'){if(o.t==='tesouro'){o.i='pre';o.r=+o.r||13.59}else if(st.aba!=='baixo')o.r='';if(o.t==='tesouro')o.c=0;const id=e.target.id;lista();$(id).focus()}ver();salvar()});
 $('ofs').addEventListener('click',e=>{const k=e.target.dataset.del;if(k===undefined)return;st.ofs.splice(+k,1);lista();ver();salvar()});
 $('add').addEventListener('click',()=>{st.ofs.push(st.aba==='baixo'?{n:'Nova oferta',t:'cdb',i:'cdi',r:100,c:0}:{n:'Nova opção',t:st.aba==='medio'?'mult':'etf',r:'',s:st.aba==='medio'?6:20,c:0});lista();ver();salvar();$('n'+(st.ofs.length-1)).select()});
@@ -366,7 +407,7 @@ if(D.moedas?.length){
 $('ref').textContent=D.nota+' São atualizadas em dias úteis, à noite. O que você editar aqui vale só neste navegador, até a próxima atualização das taxas.';
 function abrir(d){
   if(!d?.f){try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(d?.f)d.f.data=hoje()}
-  if(d?.f&&Array.isArray(d.ofs)){const b=base();if(!d.v2){for(const o of d.ofs)if(o.t==='tesouro')o.s??=o.i==='ipca'?7:3;d.ofs.push(...b.ofs.filter(o=>abaDe(o)!=='baixo'&&o.t!=='tesouro'))}st={v2:1,banco:d.banco||'',b1:d.b1||b.b1,b2:d.b2||b.b2,cri:d.cri||b.cri,modo:['bolsa','empresas','bancos'].includes(d.modo)?d.modo:'risco',e:{...b.e,...d.e},b:{...B0,...d.b},aba:ABAS[d.aba]?d.aba:'baixo',ref:REF.data,f:{...b.f,...d.f},ofs:d.ofs};if(d.ref!==REF.data)for(const i of['cdi','selic','ipca','poup'])st.f[i]=b.f[i];if(d.ref!==REF.data)for(const o of st.ofs)if(D.tesouro[o.n])o.r=D.tesouro[o.n]}
+  if(d?.f&&Array.isArray(d.ofs)){const b=base();if(!d.v2){for(const o of d.ofs)if(o.t==='tesouro')o.s??=o.i==='ipca'?7:3;d.ofs.push(...b.ofs.filter(o=>abaDe(o)!=='baixo'&&o.t!=='tesouro'))}st={v2:1,x:{...b.x,...d.x},banco:d.banco||'',b1:d.b1||b.b1,b2:d.b2||b.b2,cri:d.cri||b.cri,modo:['bolsa','empresas','bancos','exterior'].includes(d.modo)?d.modo:'risco',e:{...b.e,...d.e},b:{...B0,...d.b},aba:ABAS[d.aba]?d.aba:'baixo',ref:REF.data,f:{...b.f,...d.f},ofs:d.ofs};if(d.ref!==REF.data)for(const i of['cdi','selic','ipca','poup'])st.f[i]=b.f[i];if(d.ref!==REF.data)for(const o of st.ofs)if(D.tesouro[o.n])o.r=D.tesouro[o.n]}
   tudo();
 }
 const h=window.claude?.hot;h?.snapshot?.(()=>st);h?.ready?h.ready(abrir):abrir(h?.data);
