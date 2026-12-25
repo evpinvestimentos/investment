@@ -14,6 +14,22 @@ window.DADOS={
     {nome:'Libra esterlina', codigo:'GBP', valor:null, em:'', base:7.4112},
     {nome:'Bitcoin', codigo:'BTC', valor:274104, em:'24/12/2026', base:482257.02}
   ],
+  // r = % do CDI; c = dias até poder resgatar; min = aplicação mínima em R$; em = mês em que a taxa foi vista
+  bancos:[
+    {banco:'Sofisa Direto', t:'cdb', nome:'CDB resgate diário', r:105, c:0, min:1, em:'dez/2026'},
+    {banco:'Daycoval', t:'cdb', nome:'CDB resgate diário', r:104, c:0, min:null, em:'dez/2026'},
+    {banco:'PagBank', t:'cdb', nome:'CDB resgate diário', r:103, c:0, min:null, em:'dez/2026'},
+    {banco:'Bradesco', t:'cdb', nome:'CDB resgate diário', r:100, c:0, min:100, em:'out/2026'},
+    {banco:'Bradesco', t:'lci', nome:'LCI de 1 ano', r:92, c:365, min:50000, em:'set/2026'},
+    {banco:'Itaú', t:'cdb', nome:'CDB resgate diário', r:100, c:0, min:1, em:'out/2026'},
+    {banco:'Itaú', t:'lci', nome:'LCI de 6 meses', r:90, c:183, min:null, em:'set/2026'},
+    {banco:'Santander', t:'cdb', nome:'CDB resgate diário', r:100, c:0, min:1, em:'out/2026'},
+    {banco:'Caixa', t:'cdb', nome:'CDB resgate diário', r:100, c:0, min:200, em:'out/2026'},
+    {banco:'Banco do Brasil', t:'cdb', nome:'CDB resgate diário', r:97, c:0, min:500, em:'out/2026'},
+    {banco:'Inter', t:'cdb', nome:'CDB resgate diário', r:100, c:0, min:1, em:'dez/2026'},
+    {banco:'Inter', t:'lci', nome:'LCI de 6 meses ou mais', r:93, c:183, min:null, em:'ago/2026'},
+    {banco:'Nubank', t:'cdb', nome:'Caixinha (RDB) resgate diário', r:100, c:0, min:1, em:'dez/2026'}
+  ],
   empresas:[{
     id:'weg', nome:'WEG', codigo:'WEGE3',
     negocio:'Motores e equipamentos elétricos. 62,5% da receita vem do exterior.',
