@@ -1,0 +1,27 @@
+// Arquivo de dados do simulador. Para atualizar o site, basta trocar este arquivo.
+// Valores das empresas em R$ milhões.
+window.DADOS={
+  data:'23/12/2026',
+  nota:'CDI e Selic de 23/12/2026; IPCA projetado para 2027 no Focus de 21/12/2026; poupança de 23/12/2026; Tesouro de 23/12/2026.',
+  cdi:13.65, selic:13.65, ipca:5.38, poup:0.6694,
+  tesouro:{'Tesouro Prefixado 2029':13.39,'Tesouro IPCA+ 2032':7.37},
+  // valor = quantos reais custa 1 unidade; base = valor no fim do ano anterior
+  baseEm:'31/12/2025',
+  moedas:[
+    {nome:'Dólar', codigo:'USD', valor:5.6779, em:'24/12/2026', base:5.5024},
+    {nome:'Euro', codigo:'EUR', valor:6.0765, em:'24/12/2026', base:6.4692},
+    {nome:'Franco suíço', codigo:'CHF', valor:6.5747, em:'24/12/2026', base:6.9457},
+    {nome:'Libra esterlina', codigo:'GBP', valor:null, em:'', base:7.4112},
+    {nome:'Bitcoin', codigo:'BTC', valor:274104, em:'24/12/2026', base:482257.02}
+  ],
+  empresas:[{
+    id:'weg', nome:'WEG', codigo:'WEGE3',
+    negocio:'Motores e equipamentos elétricos. 62,5% da receita vem do exterior.',
+    preco:47.09, precoEm:'2026-12-23T18:00', mercado:197582,
+    receitaCresce:5.7, lucroCresce:0.9, periodo:'3º trimestre de 2026 contra o de 2025',
+    lucro12:6268, lucroPeriodo:4680, caixaPeriodo:3873, periodoCaixa:'janeiro a setembro de 2026',
+    dividaLiquida:-2600, ebitda12:8953,
+    provisao:318.6, disputas:1250.9, parcelado:null, fiscalAntes:1403.4, fiscalData:'30/06/2026', antesData:'31/12/2025',
+    fonte:'Balanço de 30/06/2026 (nota 17), resultado do 3º trimestre de 2026 e preço de 23/12/2026. Lucro de 12 meses, dívida líquida e EBITDA de 12 meses são aproximados.'
+  }]
+};
