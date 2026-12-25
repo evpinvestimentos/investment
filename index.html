@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Simulador de investimentos</title>
-<meta name="claude:search" content="Simulador de investimentos em português. A pessoa informa valor, prazo e data e compara investimentos em três abas: baixo risco por rendimento líquido, médio e alto risco por faixa de resultado e chance de perda. A parte Bolsa calcula o preço em que uma ação empata com o CDI e testa quedas e altas. A parte Empresas avalia uma empresa em cinco perguntas, com filtro de dívida tributária. Também lista aplicações por banco e moedas pela variação no ano. Taxas e ofertas são editáveis. Fundo azul-escuro com barras claras; também é uma calculadora ou comparador de investimentos.">
+<meta name="claude:search" content="Simulador de investimentos em português. A pessoa informa valor, prazo e data e compara investimentos em três abas: baixo risco por rendimento líquido, médio e alto risco por faixa de resultado e chance de perda. A parte Bolsa calcula o preço em que uma ação empata com o CDI e testa quedas e altas. A parte Empresas avalia uma empresa em cinco perguntas, com filtro de dívida tributária. A parte Bancos põe dois bancos lado a lado em rendimento, solidez e reclamações. Também lista moedas pela variação no ano. Taxas e ofertas são editáveis. Fundo azul-escuro com barras claras; também é uma calculadora ou comparador de investimentos.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2222%22%20fill%3D%22%23071c31%22/%3E%3Cg%20transform%3D%22translate%2811%209%29%20scale%28.78%29%22%3E%3Cpath%20fill%3D%22%234f9fd6%22%20d%3D%22M12%2090V78.0Q23.0%2077.8%2034%2073.6V90Z%22/%3E%3Cpath%20fill%3D%22%238fd3ff%22%20d%3D%22M39%2090V71.6Q50.0%2066.6%2061%2058.0V90Z%22/%3E%3Cpath%20fill%3D%22%23ffffff%22%20d%3D%22M66%2090V54.0Q77.0%2044.7%2088%2032.0V90Z%22/%3E%3Ccircle%20cx%3D%2239%22%20cy%3D%2233%22%20r%3D%2213%22%20fill%3D%22%23ff5c8a%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap">
 <style>
@@ -21,8 +21,8 @@ button{width:auto;cursor:pointer;background:var(--sky);color:#0a2540;font-weight
 </style></head><body>
 <style>.marca{display:flex;align-items:center;gap:16px;margin-bottom:22px}.marca h1{margin:0}.logo{width:76px;height:76px;flex:none}</style>
 <header><div class="marca"><svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#071c31"/><g transform="translate(11 9) scale(.78)"><path fill="#4f9fd6" d="M12 90V78.0Q23.0 77.8 34 73.6V90Z"/><path fill="#8fd3ff" d="M39 90V71.6Q50.0 66.6 61 58.0V90Z"/><path fill="#ffffff" d="M66 90V54.0Q77.0 44.7 88 32.0V90Z"/><circle cx="39" cy="33" r="13" fill="#ff5c8a"/></g></svg><h1>Simulador de investimentos</h1></div>
-<style>.modo{display:flex;gap:8px;margin-bottom:20px}.modo button{flex:1;background:#071c31;color:#fff;border:1px solid #5a7f9f;font-weight:400;padding-inline:8px}.modo button[aria-pressed=true]{background:var(--sky);color:#0a2540;font-weight:600}[hidden]{display:none!important}</style>
-<div class="modo"><button type="button" id="m-risco" data-modo="risco">Por risco</button><button type="button" id="m-empresas" data-modo="empresas">Empresas</button><button type="button" id="m-bolsa" data-modo="bolsa">Bolsa</button></div>
+<style>.modo{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}.modo button{flex:1 1 120px;background:#071c31;color:#fff;border:1px solid #5a7f9f;font-weight:400;padding-inline:8px}.modo button[aria-pressed=true]{background:var(--sky);color:#0a2540;font-weight:600}[hidden]{display:none!important}</style>
+<div class="modo"><button type="button" id="m-risco" data-modo="risco">Por risco</button><button type="button" id="m-bancos" data-modo="bancos">Bancos</button><button type="button" id="m-empresas" data-modo="empresas">Empresas</button><button type="button" id="m-bolsa" data-modo="bolsa">Bolsa</button></div>
 <div id="comp">
 <div class="grid">
 <label>Valor (R$)<input id="valor" type="number" min="1" step="100" inputmode="decimal"></label>
@@ -85,7 +85,14 @@ textarea{font:inherit;width:100%;min-height:96px;border-radius:6px;border:1px so
 #sban .sel1{max-width:320px;margin-bottom:18px}#sban h3{margin:0 0 6px;font-size:20px;font-weight:600}.bk{padding:16px 0;border-top:1px solid #3a5f82}
 .pr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:center;padding:6px 0}.pr small{grid-column:1}.pr button{grid-column:2;grid-row:2;background:transparent;color:#fff;border:1px solid #5a7f9f;font-weight:400;padding-inline:12px}.pr b{font-weight:600;text-align:right}
 </style>
-<section id="sban" hidden><h2>Por banco</h2><p class="soft">Usa o valor, o prazo e a data do topo. As taxas foram vistas em sites de comparação no mês indicado e podem ter mudado ou depender do seu perfil: confirme no app do banco antes de aplicar.</p>
+<style>
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}.cp{padding:14px 0;border-top:1px solid #3a5f82}.cp>strong{display:block;margin-bottom:6px}.cp>div{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cp span{font-size:14px;color:var(--soft)}.cp b{display:block;font-size:20px;font-weight:300;color:#fff}.cp .m b{color:var(--sky);font-weight:600}
+#crow{max-width:360px;margin:0 0 12px}
+</style>
+<section id="sduo" style="background:var(--up)" hidden><h2>Banco contra banco</h2><div class="duo"><label>Banco 1<select id="ba1"></select></label><label>Banco 2<select id="ba2"></select></label></div>
+<p id="dres" style="font-size:20px;font-weight:300" aria-live="polite"></p><div id="dlin"></div>
+<h2 style="margin-top:32px">Todos os bancos</h2><label id="crow">Ordenar por<select id="bcri"><option value="rende">Rendimento do CDB com resgate diário</option><option value="basileia">Solidez (Índice de Basileia)</option><option value="reclama">Menos reclamações</option></select></label><div id="dran"></div><p class="soft" id="dnot"></p></section>
+<section id="sban" hidden><h2>Aplicações de cada banco</h2><p class="soft">Usa o valor, o prazo e a data do topo. As taxas foram vistas em sites de comparação no mês indicado e podem ter mudado ou depender do seu perfil: confirme no app do banco antes de aplicar.</p>
 <label class="sel1">Mostrar<select id="bsel"></select></label><div id="blis"></div><p class="soft" id="bmsg" aria-live="polite"></p></section>
 <section id="sofs"><h2>Ofertas comparadas</h2>
 <p class="soft" id="dica"></p>
@@ -110,6 +117,7 @@ textarea{font:inherit;width:100%;min-height:96px;border-radius:6px;border:1px so
 <p>O retorno médio começa igual ao CDI para não supor ganho extra, e a oscilação anual é uma aproximação de partida. Você pode mudar as duas.</p>
 <p>Imposto nessas abas: debênture incentivada é isenta; fundo multimercado segue a tabela regressiva (o come-cotas não entra na conta); ETF paga 15%; ações pagam 15%, com isenção em vendas de até R$ 20 mil no mês; bitcoin em corretora nacional paga 15%, com isenção em vendas de até R$ 35 mil no mês. Em fundo imobiliário, a conta trata o retorno médio como renda isenta e cobra 20% do que passar dele.</p>
 <p>Debêntures, fundos, ações e criptomoedas não têm FGC.</p>
+<p>Em Bancos, o Índice de Basileia mostra quanto capital próprio o banco tem para cobrir perdas: maior é melhor, mas diferenças pequenas dizem pouco. As reclamações são as que o Banco Central considerou procedentes, sobre qualquer serviço do banco, não só investimentos.</p>
 <p>Em Empresas, os sinais usam limites de estudo, não regras oficiais. Caixa: bom a partir de 100% do lucro, alerta abaixo de 70%. Dívida líquida: alerta acima de 3,5 vezes o EBITDA. Preço: alerta acima de 25 vezes o lucro. Bancos têm balanço diferente, e as perguntas de caixa e dívida não servem para eles.</p>
 <p>Disputa fiscal não é dívida confirmada: é o valor que a empresa pode ter de pagar se perder. A soma junta provisões, disputas de perda possível e parcelamentos.</p>
 <p>Em Bolsa, o empate com o CDI compara com um CDB de 100% do CDI no mesmo prazo, já com imposto. A conta soma os dividendos, desconta os custos da compra e da venda e supõe que você vende tudo de uma vez. Informe os dividendos já líquidos. Não serve para compra e venda no mesmo dia.</p>
@@ -117,7 +125,7 @@ textarea{font:inherit;width:100%;min-height:96px;border-radius:6px;border:1px so
 <script src="dados.js"></script>
 <script>
 {
-const D=window.DADOS||{data:'23/12/2026',nota:'O arquivo dados.js não foi encontrado; estas são as taxas de 23/12/2026.',cdi:13.65,selic:13.65,ipca:5.38,poup:.6697,tesouro:{},empresas:[],moedas:[],bancos:[]};
+const D=window.DADOS||{data:'23/12/2026',nota:'O arquivo dados.js não foi encontrado; estas são as taxas de 23/12/2026.',cdi:13.65,selic:13.65,ipca:5.38,poup:.6697,tesouro:{},empresas:[],moedas:[],bancos:[],perfilBancos:{}};
 const REF={data:D.data,cdi:D.cdi,selic:D.selic,ipca:D.ipca,poup:D.poup};
 const TIPOS={cdb:'CDB',lci:'LCI/LCA',selic:'Tesouro Selic',tesouro:'Tesouro (outros)',poup:'Poupança',deb:'Debênture incentivada',mult:'Fundo multimercado',fii:'Fundo imobiliário',etf:'ETF',acao:'Ações',cripto:'Criptomoeda'};
 const ABAS={baixo:['cdb','lci','selic','poup'],medio:['tesouro','deb','mult','fii'],alto:['etf','acao','cripto']};
@@ -142,7 +150,7 @@ const BIDS=['bn','bt','bp','bq','bd','bc','ba','bpg','bj'],B0={bn:'Ação de exe
 for(const o of OFS)if(D.tesouro[o.n])o.r=D.tesouro[o.n];
 const $=i=>document.getElementById(i),KEY='simulador-v1',IDS=['valor','prazo','data','cen','cdi','selic','ipca','poup','liq'];
 const pad=n=>String(n).padStart(2,'0'),hoje=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
-const base=()=>({v2:1,banco:'',modo:'risco',e:{sel:D.empresas[0]?.id||'',lim:1,minhas:[],notas:{}},b:{...B0},aba:'baixo',ref:REF.data,f:{valor:5000,prazo:365,data:hoje(),cen:0,cdi:REF.cdi,selic:REF.selic,ipca:REF.ipca,poup:REF.poup,liq:false},ofs:OFS.map(o=>({...o}))});
+const base=()=>({v2:1,banco:'',b1:'Bradesco',b2:'Sofisa Direto',cri:'rende',modo:'risco',e:{sel:D.empresas[0]?.id||'',lim:1,minhas:[],notas:{}},b:{...B0},aba:'baixo',ref:REF.data,f:{valor:5000,prazo:365,data:hoje(),cen:0,cdi:REF.cdi,selic:REF.selic,ipca:REF.ipca,poup:REF.poup,liq:false},ofs:OFS.map(o=>({...o}))});
 const brl=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),pct=n=>n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const IOF=[96,93,90,86,83,80,76,73,70,66,63,60,56,53,50,46,43,40,36,33,30,26,23,20,16,13,10,6,3];
@@ -266,13 +274,33 @@ function verEmp(){
 function formEmp(){const c=atual();$('eform').innerHTML=c&&st.e.minhas.includes(c)?'<p class="soft">Valores em R$ milhões, tirados do balanço.</p><div class="grid">'+CAMPOS.map(([k,l,t])=>'<label>'+l+'<input id="x-'+k+'" data-c="'+k+'" '+(t?'maxlength="120"':'type="number" step="any"')+' value="'+esc(c[k]??'')+'"></label>').join('')+'</div>':''}
 function modo(){
   const bo=st.modo!=='risco';
-  for(const i of['comp','abas','res','sofs'])$(i).hidden=bo;for(const i of['fbolsa','bolsa'])$(i).hidden=st.modo!=='bolsa';$('emp').hidden=st.modo!=='empresas';
-  for(const i of['risco','empresas','bolsa'])$('m-'+i).setAttribute('aria-pressed',st.modo===i);
+  for(const i of['abas','res','sofs'])$(i).hidden=bo;$('comp').hidden=bo&&st.modo!=='bancos';$('lliq').hidden=st.modo==='bancos';for(const i of['fbolsa','bolsa'])$(i).hidden=st.modo!=='bolsa';$('emp').hidden=st.modo!=='empresas';
+  for(const i of['risco','bancos','empresas','bolsa'])$('m-'+i).setAttribute('aria-pressed',st.modo===i);
   verBancos();if(st.modo==='bolsa')verBolsa();if(st.modo==='empresas'){verEmp();formEmp()}
 }
 function porB(){for(const i of BIDS)$(i).type==='checkbox'?$(i).checked=!!st.b[i]:$(i).value=st.b[i]}
+function resumoBanco(n){
+  const pf=(D.perfilBancos||{})[n]||{},f=st.f,ps=(D.bancos||[]).filter(x=>x.banco===n).map(x=>{const c=calc({t:x.t,i:'cdi',r:x.r,c:x.c},{...f,liq:false});return{...x,liq:c.liq,fora:x.min&&+f.valor<x.min?'mínimo '+brl(x.min):c.fora}});
+  const d=ps.find(x=>x.t==='cdb'&&!x.c),l=ps.find(x=>x.t==='lci');
+  return{n,d,l,rende:d&&!d.fora?d.liq:null,lci:l&&!l.fora?l.liq:null,basileia:pf.basileia??null,reclama:pf.reclama??null,fgc:d?+f.valor+d.liq:0};
+}
+function verDuo(){
+  const nomes=[...new Set(D.bancos.map(x=>x.banco))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+  if(!nomes.includes(st.b1))st.b1=nomes[0];if(!nomes.includes(st.b2))st.b2=nomes[1]||nomes[0];
+  for(const[i,k]of[['ba1','b1'],['ba2','b2']])$(i).innerHTML=nomes.map(n=>'<option'+(n===st[k]?' selected':'')+'>'+esc(n)+'</option>').join('');
+  $('bcri').value=st.cri;const A=resumoBanco(st.b1),B=resumoBanco(st.b2);
+  if(A.n===B.n)$('dres').textContent='Escolha dois bancos diferentes para comparar.';
+  else if(A.rende===null||B.rende===null)$('dres').textContent='O valor digitado não atinge o mínimo do CDB de um dos bancos.';
+  else{const x=A.rende-B.rende;$('dres').textContent=Math.abs(x)<.005?'No CDB com resgate diário, os dois rendem igual.':(x>0?A.n:B.n)+' rende '+brl(Math.abs(x))+' a mais no CDB com resgate diário, pelo prazo todo.'}
+  const lin=(t,k,fm,sub,maior)=>{const a=A[k],b=B[k],v=a!==null&&b!==null&&Math.abs(a-b)>.005?((a>b)===maior?1:2):0;return '<div class="cp"><strong>'+t+'</strong><div>'+[A,B].map((o,i)=>'<span'+(v===i+1?' class="m"':'')+'><b>'+(o[k]===null?'—':fm(o[k]))+'</b>'+esc(sub(o))+(v===i+1?' · melhor':'')+'</span>').join('')+'</div></div>'};
+  const pr=x=>x?x.r.toLocaleString('pt-BR')+'% do CDI, '+x.em+(x.fora?', '+x.fora:''):'sem dado';
+  $('dlin').innerHTML=lin('CDB com resgate diário, já sem imposto','rende',n=>'+ '+brl(n),o=>pr(o.d),true)+lin('LCI, já sem imposto','lci',n=>'+ '+brl(n),o=>pr(o.l),true)+lin('Solidez (Índice de Basileia)','basileia',n=>pct(n),o=>o.basileia===null?'sem dado':'mínimo exigido: 10,5%',true)+lin('Reclamações por milhão de clientes','reclama',n=>num(n,2),o=>o.reclama===null?'fora do ranking dos 15 maiores':'quanto menor, melhor',false);
+  const k=st.cri,up=k!=='reclama',R=nomes.map(resumoBanco).sort((a,b)=>(a[k]===null)-(b[k]===null)||(up?b[k]-a[k]:a[k]-b[k])||a.n.localeCompare(b.n,'pt-BR')),m=Math.max(1,...R.map(x=>x[k]||0)),fm=k==='rende'?n=>'+ '+brl(n):k==='basileia'?pct:n=>num(n,2);
+  $('dran').innerHTML=R.map(x=>'<div class="row"><div class="top"><strong>'+esc(x.n)+'</strong><span>'+(x[k]===null?(k==='rende'?'não atinge o mínimo':'sem dado'):fm(x[k]))+'</span></div>'+(x[k]===null?'':'<div class="bar"><i style="background:'+(x.n===st.b1||x.n===st.b2?'var(--pink)':'var(--sky)')+';width:'+x[k]/m*100+'%"></i></div>')+'</div>').join('');
+  $('dnot').textContent='Em rosa, os dois bancos escolhidos. '+(D.notaBancos||'')+(Math.max(A.fgc,B.fgc)>250000?' O valor passa do limite de R$ 250 mil do FGC por instituição.':'');
+}
 function verBancos(){
-  const L=D.bancos||[],vis=L.length&&st.modo==='risco'&&st.aba==='baixo'&&+st.f.valor>0&&st.f.data;$('sban').hidden=!vis;if(!vis)return;
+  const L=D.bancos||[],vis=L.length&&st.modo==='bancos'&&+st.f.valor>0&&st.f.data;$('sban').hidden=$('sduo').hidden=!vis;if(!vis)return;verDuo();
   const nomes=[...new Set(L.map(x=>x.banco))].sort((a,b)=>a.localeCompare(b,'pt-BR'));if(!nomes.includes(st.banco))st.banco='';
   $('bsel').innerHTML='<option value="">Todos os bancos</option>'+nomes.map(n=>'<option'+(n===st.banco?' selected':'')+'>'+esc(n)+'</option>').join('');
   const g=nomes.filter(n=>!st.banco||n===st.banco).map(n=>{const ps=L.map((x,k)=>({...x,k})).filter(x=>x.banco===n).map(x=>{const c=calc({t:x.t,i:'cdi',r:x.r,c:x.c},st.f);return{...x,liq:c.liq,fgc:c.fgc,fora:x.min&&+st.f.valor<x.min?'pede no mínimo '+brl(x.min):c.fora}}).sort((a,b)=>!!a.fora-!!b.fora||b.liq-a.liq);return{n,ps,m:Math.max(-1,...ps.filter(p=>!p.fora).map(p=>p.liq))}}).sort((a,b)=>b.m-a.m||a.n.localeCompare(b.n,'pt-BR'));
@@ -282,7 +310,7 @@ function salvar(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
 function tudo(){por();porB();lista();ver();modo()}
 for(const i of BIDS)$(i).addEventListener('input',()=>{st.b[i]=$(i).type==='checkbox'?$(i).checked:$(i).value;if(i==='bp')st.b.em=Date.now();verBolsa();salvar()});
 $('conf').addEventListener('click',()=>{st.b.em=Date.now();verBolsa();salvar()});
-for(const i of['risco','empresas','bolsa'])$('m-'+i).addEventListener('click',()=>{st.modo=i;modo();salvar()});
+for(const i of['risco','bancos','empresas','bolsa'])$('m-'+i).addEventListener('click',()=>{st.modo=i;modo();salvar()});
 const nota=(k,v)=>{const c=atual();if(c){st.e.notas[c.id]={...st.e.notas[c.id],[k]:v};verEmp();salvar()}};
 $('esel').addEventListener('change',()=>{st.e.sel=$('esel').value;verEmp();formEmp();salvar()});
 $('elim').addEventListener('input',()=>{st.e.lim=$('elim').value;verEmp();salvar()});
@@ -291,8 +319,9 @@ $('eadd').addEventListener('click',()=>{const id='m'+Date.now();st.e.minhas.push
 $('edel').addEventListener('click',()=>{const c=atual();st.e.minhas=st.e.minhas.filter(x=>x!==c);delete st.e.notas[c.id];st.e.sel=empresas()[0]?.id||'';verEmp();formEmp();salvar()});
 $('eform').addEventListener('input',e=>{const k=e.target.dataset.c;if(k){atual()[k]=e.target.value;verEmp();salvar()}});
 $('esim').addEventListener('click',()=>{const c=atual();st.b={...st.b,bn:c.codigo||c.nome||'',bt:'acao',bj:false};if(tem(c.preco)){st.b.bp=c.preco;st.b.em=c.precoEm?+new Date(c.precoEm):Date.now()}st.b.bd=0;st.modo='bolsa';porB();modo();salvar();scrollTo(0,0)});
+for(const[i,k]of[['ba1','b1'],['ba2','b2'],['bcri','cri']])$(i).addEventListener('change',()=>{st[k]=$(i).value;verDuo();salvar()});
 $('bsel').addEventListener('change',()=>{st.banco=$('bsel').value;verBancos();salvar()});
-$('blis').addEventListener('click',e=>{const k=e.target.dataset.cmp;if(k===undefined)return;const x=D.bancos[k],n=x.banco+' · '+x.nome;if(st.ofs.some(o=>o.n===n)){$('bmsg').textContent=n+' já está na comparação.';return}st.ofs.push({n,t:x.t,i:'cdi',r:x.r,c:x.c});lista();ver();salvar();$('bmsg').textContent=n+' entrou na comparação, no alto da página.'});
+$('blis').addEventListener('click',e=>{const k=e.target.dataset.cmp;if(k===undefined)return;const x=D.bancos[k],n=x.banco+' · '+x.nome;if(st.ofs.some(o=>o.n===n)){$('bmsg').textContent=n+' já está na comparação, na tela Por risco.';return}st.ofs.push({n,t:x.t,i:'cdi',r:x.r,c:x.c});lista();ver();salvar();$('bmsg').textContent=n+' entrou na comparação, na tela Por risco.'});
 const relogio=setInterval(()=>{if(st.modo==='bolsa')verBolsa()},60000);
 for(const i of IDS)$(i).addEventListener('input',()=>{ler();ver();if(st.modo==='bolsa')verBolsa();salvar()});
 $('ofs').addEventListener('input',e=>{const p=e.target.dataset.p,b=e.target.closest('.of');if(!p||!b)return;const o=st.ofs[b.dataset.k];o[p]=p==='r'&&e.target.value===''&&st.aba!=='baixo'?'':'rcs'.includes(p)?+e.target.value:e.target.value;if(p==='t'){if(o.t==='tesouro'){o.i='pre';o.r=+o.r||13.59}else if(st.aba!=='baixo')o.r='';if(o.t==='tesouro')o.c=0;const id=e.target.id;lista();$(id).focus()}ver();salvar()});
@@ -308,7 +337,7 @@ if(D.moedas?.length){
 $('ref').textContent=D.nota+' São atualizadas em dias úteis, à noite. O que você editar aqui vale só neste navegador, até a próxima atualização das taxas.';
 function abrir(d){
   if(!d?.f){try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(d?.f)d.f.data=hoje()}
-  if(d?.f&&Array.isArray(d.ofs)){const b=base();if(!d.v2){for(const o of d.ofs)if(o.t==='tesouro')o.s??=o.i==='ipca'?7:3;d.ofs.push(...b.ofs.filter(o=>abaDe(o)!=='baixo'&&o.t!=='tesouro'))}st={v2:1,banco:d.banco||'',modo:['bolsa','empresas'].includes(d.modo)?d.modo:'risco',e:{...b.e,...d.e},b:{...B0,...d.b},aba:ABAS[d.aba]?d.aba:'baixo',ref:REF.data,f:{...b.f,...d.f},ofs:d.ofs};if(d.ref!==REF.data)for(const i of['cdi','selic','ipca','poup'])st.f[i]=b.f[i];if(d.ref!==REF.data)for(const o of st.ofs)if(D.tesouro[o.n])o.r=D.tesouro[o.n]}
+  if(d?.f&&Array.isArray(d.ofs)){const b=base();if(!d.v2){for(const o of d.ofs)if(o.t==='tesouro')o.s??=o.i==='ipca'?7:3;d.ofs.push(...b.ofs.filter(o=>abaDe(o)!=='baixo'&&o.t!=='tesouro'))}st={v2:1,banco:d.banco||'',b1:d.b1||b.b1,b2:d.b2||b.b2,cri:d.cri||b.cri,modo:['bolsa','empresas','bancos'].includes(d.modo)?d.modo:'risco',e:{...b.e,...d.e},b:{...B0,...d.b},aba:ABAS[d.aba]?d.aba:'baixo',ref:REF.data,f:{...b.f,...d.f},ofs:d.ofs};if(d.ref!==REF.data)for(const i of['cdi','selic','ipca','poup'])st.f[i]=b.f[i];if(d.ref!==REF.data)for(const o of st.ofs)if(D.tesouro[o.n])o.r=D.tesouro[o.n]}
   tudo();
 }
 const h=window.claude?.hot;h?.snapshot?.(()=>st);h?.ready?h.ready(abrir):abrir(h?.data);

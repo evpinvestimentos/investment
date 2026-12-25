@@ -30,6 +30,20 @@ window.DADOS={
     {banco:'Inter', t:'lci', nome:'LCI de 6 meses ou mais', r:93, c:183, min:null, em:'ago/2026'},
     {banco:'Nubank', t:'cdb', nome:'Caixinha (RDB) resgate diário', r:100, c:0, min:1, em:'dez/2026'}
   ],
+  // basileia em %; reclama = reclamações procedentes por milhão de clientes (quanto maior, pior)
+  perfilBancos:{
+    'Sofisa Direto':{basileia:16.50, reclama:null},
+    'Daycoval':{basileia:null, reclama:null},
+    'PagBank':{basileia:null, reclama:28.52},
+    'Bradesco':{basileia:15.56, reclama:57.23},
+    'Itaú':{basileia:15.35, reclama:43.20},
+    'Santander':{basileia:15.34, reclama:29.75},
+    'Caixa':{basileia:15.45, reclama:17.15},
+    'Banco do Brasil':{basileia:13.91, reclama:29.94},
+    'Inter':{basileia:14.40, reclama:18.45},
+    'Nubank':{basileia:15.51, reclama:10.68}
+  },
+  notaBancos:'Solidez: Índice de Basileia do sistema IF.data do Banco Central, provavelmente de junho de 2026, visto em reportagem do Terra; o mínimo é 10,5%. Reclamações: ranking do Banco Central do 3º trimestre de 2026, que cobre as 15 maiores instituições; Sofisa e Daycoval não estão nele.',
   empresas:[{
     id:'weg', nome:'WEG', codigo:'WEGE3',
     negocio:'Motores e equipamentos elétricos. 62,5% da receita vem do exterior.',
