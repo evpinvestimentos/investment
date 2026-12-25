@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Simulador de investimentos</title>
-<meta name="claude:search" content="Simulador de investimentos em português. A pessoa informa valor, prazo e data e compara investimentos em três abas: baixo risco por rendimento líquido, médio e alto risco por faixa de resultado e chance de perda. A parte Bolsa calcula o preço em que uma ação empata com o CDI e testa quedas e altas. A parte Empresas avalia uma empresa em cinco perguntas, com filtro de dívida tributária. A parte Bancos põe dois bancos lado a lado em rendimento, solidez e reclamações. Também lista moedas pela variação no ano. Taxas e ofertas são editáveis. Fundo azul-escuro com barras claras; também é uma calculadora ou comparador de investimentos.">
+<meta name="claude:search" content="Simulador de investimentos em português. A pessoa informa valor, prazo e data e compara investimentos em três abas: baixo risco por rendimento líquido, médio e alto risco por faixa de resultado e chance de perda. A parte Bolsa calcula o preço em que uma ação empata com o CDI e testa quedas e altas. A parte Empresas avalia empresas da bolsa em cinco perguntas, com gráfico de preço e comparação entre elas, com filtro de dívida tributária. A parte Bancos põe dois bancos lado a lado em rendimento, solidez e reclamações. Também lista moedas pela variação no ano. Taxas e ofertas são editáveis. Fundo azul-escuro com barras claras; também é uma calculadora ou comparador de investimentos.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2222%22%20fill%3D%22%23071c31%22/%3E%3Cg%20transform%3D%22translate%2811%209%29%20scale%28.78%29%22%3E%3Cpath%20fill%3D%22%234f9fd6%22%20d%3D%22M12%2090V78.0Q23.0%2077.8%2034%2073.6V90Z%22/%3E%3Cpath%20fill%3D%22%238fd3ff%22%20d%3D%22M39%2090V71.6Q50.0%2066.6%2061%2058.0V90Z%22/%3E%3Cpath%20fill%3D%22%23ffffff%22%20d%3D%22M66%2090V54.0Q77.0%2044.7%2088%2032.0V90Z%22/%3E%3Ccircle%20cx%3D%2239%22%20cy%3D%2233%22%20r%3D%2213%22%20fill%3D%22%23ff5c8a%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap">
 <style>
@@ -64,16 +64,18 @@ nav button[aria-selected=true]{background:var(--up);font-weight:600;box-shadow:i
 .per{padding:16px 0;border-top:1px solid #3a5f82}.per h3{margin:0 0 4px;font-size:18px;font-weight:600}.per p{margin:0 0 4px;max-width:68ch}
 .sel{display:inline-block;padding:2px 10px;border-radius:4px;font-size:14px;font-weight:600;background:#071c31;color:#fff}.sel.ok{background:var(--sky);color:#0a2540}.sel.al{background:var(--pink);color:#0a2540}.sel.at{background:#fff;color:#0a2540}
 #filtro{padding:16px;background:var(--bg);border-radius:6px;margin:14px 0 20px}#filtro b{display:block;font-size:22px;font-weight:300;line-height:1.25}
-textarea{font:inherit;width:100%;min-height:96px;border-radius:6px;border:1px solid #5a7f9f;background:#071c31;color:#fff;padding:10px}#eform{margin-top:16px}
+textarea{font:inherit;width:100%;min-height:96px;border-radius:6px;border:1px solid #5a7f9f;background:#071c31;color:#fff;padding:10px}#eform{margin-top:16px}#graf .tradingview-widget-container{height:480px}#eran button{all:unset;cursor:pointer;font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:flex;align-items:center}#eran button:focus-visible{outline:3px solid var(--pink)}
 </style>
 <section id="emp" style="background:var(--up)" hidden>
 <div class="topo"><label>Empresa<select id="esel"></select></label><label>Limite de dívida e disputa fiscal (anos de lucro)<input id="elim" type="number" min="0" step="0.1" inputmode="decimal"></label><button type="button" id="eadd">Adicionar empresa</button></div>
 <div id="ecab"></div><div id="filtro" aria-live="polite"></div>
 <label>Ela deixa de pagar imposto que declarou?<select id="enp"><option value="">Ainda não conferi</option><option value="nao">Conferi: não</option><option value="sim">Conferi: sim</option></select></label>
 <div id="eform" hidden></div><div id="eper" style="margin-top:20px"></div>
-<label style="margin-top:12px">Meu plano de saída, escrito antes de comprar<textarea id="epl" placeholder="Ex.: reavalio se o lucro cair dois trimestres seguidos ou se a dívida fiscal passar do limite"></textarea></label>
+<h2 style="margin-top:24px">Gráfico do preço</h2><p class="soft" id="gtx"></p><div id="graf"></div>
+<label style="margin-top:20px">Meu plano de saída, escrito antes de comprar<textarea id="epl" placeholder="Ex.: reavalio se o lucro cair dois trimestres seguidos ou se a dívida fiscal passar do limite"></textarea></label>
 <div class="acts"><button type="button" id="esim">Simular na Bolsa</button><button type="button" id="edel" style="background:transparent;color:#fff;border:1px solid #5a7f9f">Remover empresa</button></div>
-<p class="soft" id="efon" style="margin-top:16px"></p></section>
+<p class="soft" id="efon" style="margin-top:16px"></p>
+<h2 style="margin-top:32px">Comparar empresas</h2><label style="max-width:360px;margin-bottom:12px">Comparar por<select id="ecri"><option value="fiscal">Dívida e disputa fiscal, em meses de lucro</option><option value="pl">Preço: quantas vezes o lucro anual</option><option value="caixa">Caixa gerado para cada R$ 100 de lucro</option><option value="cresce">Crescimento do lucro no trimestre</option></select></label><div id="eran"></div><p class="soft" id="enot"></p></section>
 <section id="bolsa" style="background:var(--up)" hidden><div id="hora"><span id="htx"></span><button type="button" id="conf">Conferi agora, o preço é esse</button></div><div class="alvos" id="alvos" aria-live="polite"></div><h2>E se o preço mudar?</h2><div id="cens"></div><p class="soft" id="bnota"></p></section>
 <section id="res" role="tabpanel" aria-live="polite"><div id="win"></div><div id="rank"></div><div id="out"></div></section>
 <style>
@@ -150,7 +152,7 @@ const BIDS=['bn','bt','bp','bq','bd','bc','ba','bpg','bj'],B0={bn:'Ação de exe
 for(const o of OFS)if(D.tesouro[o.n])o.r=D.tesouro[o.n];
 const $=i=>document.getElementById(i),KEY='simulador-v1',IDS=['valor','prazo','data','cen','cdi','selic','ipca','poup','liq'];
 const pad=n=>String(n).padStart(2,'0'),hoje=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
-const base=()=>({v2:1,banco:'',b1:'Bradesco',b2:'Sofisa Direto',cri:'rende',modo:'risco',e:{sel:D.empresas[0]?.id||'',lim:1,minhas:[],notas:{}},b:{...B0},aba:'baixo',ref:REF.data,f:{valor:5000,prazo:365,data:hoje(),cen:0,cdi:REF.cdi,selic:REF.selic,ipca:REF.ipca,poup:REF.poup,liq:false},ofs:OFS.map(o=>({...o}))});
+const base=()=>({v2:1,banco:'',b1:'Bradesco',b2:'Sofisa Direto',cri:'rende',modo:'risco',e:{cri:'fiscal',sel:D.empresas[0]?.id||'',lim:1,minhas:[],notas:{}},b:{...B0},aba:'baixo',ref:REF.data,f:{valor:5000,prazo:365,data:hoje(),cen:0,cdi:REF.cdi,selic:REF.selic,ipca:REF.ipca,poup:REF.poup,liq:false},ofs:OFS.map(o=>({...o}))});
 const brl=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),pct=n=>n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const IOF=[96,93,90,86,83,80,76,73,70,66,63,60,56,53,50,46,43,40,36,33,30,26,23,20,16,13,10,6,3];
@@ -243,17 +245,18 @@ const tem=(...v)=>v.every(x=>x!==null&&x!==undefined&&x!==''&&isFinite(x)),num=(
 const empresas=()=>[...D.empresas,...st.e.minhas],atual=()=>empresas().find(x=>x.id===st.e.sel)||empresas()[0];
 function avalia(c,lim,np){
   const q=[],F='Falta dado';
-  let v=['',F];if(tem(c.receitaCresce,c.lucroCresce)){const a=+c.receitaCresce,b=+c.lucroCresce;v=b<0?['al','Alerta','O lucro caiu '+num(-b)+'%.']:b<a-2?['at','Atenção','A receita cresceu '+num(a)+'% e o lucro só '+num(b)+'%: a margem encolheu.']:['ok','Bom','A receita variou '+num(a)+'% e o lucro '+num(b)+'%.']}
+  const NA=['','Não se aplica','Banco tem balanço diferente: dinheiro emprestado é o negócio dele.'];
+  let v=['',F];if(!tem(c.receitaCresce)&&tem(c.lucroCresce)){const b=+c.lucroCresce;v=b<0?['al','Alerta','O lucro caiu '+num(-b)+'%.']:['ok','Bom','O lucro cresceu '+num(b)+'%.']}else if(tem(c.receitaCresce,c.lucroCresce)){const a=+c.receitaCresce,b=+c.lucroCresce;v=b<0?['al','Alerta','O lucro caiu '+num(-b)+'%.']:b<a-2?['at','Atenção','A receita cresceu '+num(a)+'% e o lucro só '+num(b)+'%: a margem encolheu.']:['ok','Bom','A receita variou '+num(a)+'% e o lucro '+num(b)+'%.']}
   q.push(['Como ela ganha dinheiro, e está crescendo?',v,c.negocio,c.periodo]);
-  v=['',F];if(tem(c.lucroPeriodo,c.caixaPeriodo)&&+c.lucroPeriodo>0){const k=c.caixaPeriodo/c.lucroPeriodo;v=[k>=1?'ok':k>=.7?'at':'al',k>=1?'Bom':k>=.7?'Atenção':'Alerta','Para cada R$ 100 de lucro, entraram '+brl(k*100)+' de caixa.']}
+  v=c.banco?NA:['',F];if(!c.banco&&tem(c.lucroPeriodo,c.caixaPeriodo)&&+c.lucroPeriodo>0){const k=c.caixaPeriodo/c.lucroPeriodo;v=[k>=1?'ok':k>=.7?'at':'al',k>=1?'Bom':k>=.7?'Atenção':'Alerta',k>3?'Entrou em caixa '+num(k,0)+' vezes o lucro. O lucro do período pode estar baixo demais por efeitos contábeis.':'Para cada R$ 100 de lucro, entraram '+brl(k*100)+' de caixa.']}
   q.push(['O lucro vira caixa?',v,'',c.periodoCaixa]);
-  v=['',F];if(tem(c.dividaLiquida)){const d=+c.dividaLiquida;if(d<=0)v=['ok','Bom','Tem mais caixa do que dívida, cerca de '+mi(-d)+' de sobra.'];else if(tem(c.ebitda12)&&+c.ebitda12>0){const k=d/c.ebitda12;v=[k<=2?'ok':k<=3.5?'at':'al',k<=2?'Bom':k<=3.5?'Atenção':'Alerta','A dívida líquida equivale a '+num(k)+' vezes o EBITDA de um ano.']}}
+  v=c.banco?NA:['',F];if(!c.banco&&tem(c.dividaLiquida)){const d=+c.dividaLiquida;if(d<=0)v=['ok','Bom','Tem mais caixa do que dívida, cerca de '+mi(-d)+' de sobra.'];else if(tem(c.ebitda12)&&+c.ebitda12>0){const k=d/c.ebitda12;v=[k<=2?'ok':k<=3.5?'at':'al',k<=2?'Bom':k<=3.5?'Atenção':'Alerta','A dívida líquida equivale a '+num(k)+' vezes o EBITDA de um ano.']}}
   q.push(['Ela aguenta um ano ruim?',v]);
-  v=['',F];if(tem(c.mercado,c.lucro12)&&+c.mercado>0){if(+c.lucro12<=0)v=['al','Alerta','Teve prejuízo em 12 meses.'];else{const k=c.mercado/c.lucro12;v=[k<=12?'ok':k<=25?'at':'al',k<=12?'Preço contido':k<=25?'Atenção':'Preço exigente','Custa '+num(k)+' vezes o lucro anual. O lucro equivale a '+num(100/k)+'% ao ano sobre o preço, contra '+num(st.f.cdi,2)+'% do CDI.'+(k>25?' O preço já conta com muito crescimento.':'')]}}
+  v=['',F];if(tem(c.mercado,c.lucro12)&&+c.mercado>0){if(+c.lucro12<=0)v=['al','Alerta','Teve prejuízo em 12 meses.'];else{const k=c.mercado/c.lucro12;v=[k<=12?'ok':k<=25?'at':'al',k<=12?'Preço contido':k<=25?'Atenção':'Preço exigente','Custa '+num(k)+' vezes o lucro anual. O lucro equivale a '+num(100/k)+'% ao ano sobre o preço, contra '+num(st.f.cdi,2)+'% do CDI.'+(k>25?(c.obs?' Veja o cuidado acima.':' O preço já conta com muito crescimento.'):'')]}}
   q.push(['O que o preço já supõe?',v]);
   let anos=null;v=['',F];
   if((tem(c.provisao)||tem(c.disputas))&&tem(c.lucro12)&&+c.lucro12>0){const t=(+c.provisao||0)+(+c.disputas||0)+(+c.parcelado||0);anos=t/c.lucro12;const cr=tem(c.fiscalAntes)&&+c.fiscalAntes>0?(t/c.fiscalAntes-1)*100:null;
-    v=[anos>lim?'al':anos>lim/2||cr>10?'at':'ok',anos>lim?'Alerta':anos>lim/2||cr>10?'Atenção':'Bom','Soma '+mi(t)+', ou '+num(anos*12)+' meses de lucro.'+(cr===null?'':' '+(cr>=0?'Cresceu ':'Caiu ')+num(Math.abs(cr),0)+'% desde '+(c.antesData||'o ano anterior')+'.')+(tem(c.parcelado)?'':' Parcelamentos: não encontrados, falta conferir.')]}
+    v=[anos>lim?'al':anos>lim/2||cr>10?'at':'ok',anos>lim?'Alerta':anos>lim/2||cr>10?'Atenção':'Bom','Soma '+mi(t)+', ou '+(anos>=2?num(anos)+' anos':num(anos*12)+' meses')+' de lucro.'+(cr===null?'':' '+(cr>=0?'Cresceu ':'Caiu ')+num(Math.abs(cr),0)+'% desde '+(c.antesData||'o ano anterior')+'.')+(tem(c.parcelado)?'':' Parcelamentos: não encontrados, falta conferir.')]}
   q.push(['Quanto deve ou discute com o governo?',v,'',c.fiscalData]);
   const f=np==='sim'?['Fora da sua regra','Deixa de pagar imposto que declarou.']:anos===null?['Ainda não dá para filtrar','Faltam os dados fiscais ou o lucro.']:anos>lim?['Fora da sua regra','A soma fiscal passa de '+num(lim)+' ano(s) de lucro.']:np==='nao'?['Passa no seu filtro fiscal','Isso não quer dizer que valha comprar: veja as outras perguntas.']:['Passa no limite, falta uma conferência','Veja se há imposto declarado e não pago: Dívida Aberta da PGFN para tributos federais, e a dívida ativa dos estados para ICMS.'];
   return{q,f};
@@ -269,14 +272,38 @@ function verEmp(){
   const a=avalia(c,+st.e.lim||0,n.np);
   $('filtro').innerHTML='<b>'+a.f[0]+'</b>'+a.f[1];
   $('eper').innerHTML=a.q.map(([t,v,x,per])=>'<div class="per"><h3>'+t+'</h3>'+(x?'<p>'+esc(x)+'</p>':'')+'<p><span class="sel '+v[0]+'">'+v[1]+'</span> '+esc(v[2]||'')+'</p>'+(per?'<small>'+esc(per)+'</small>':'')+'</div>').join('');
+  $('ecab').innerHTML+=c.obs?'<p style="margin-top:10px"><span class="sel at">Cuidado</span> '+esc(c.obs)+'</p>':'';
+  grafico(c);rankEmp(c);
   $('efon').textContent=c.fonte?'Fonte: '+c.fonte:'Dados digitados por você, salvos só neste navegador.';
+}
+let gAtual='';
+function grafico(c){
+  const cod=String(c.codigo||'').toUpperCase().replace(/[^A-Z0-9]/g,''),chave=cod+st.modo;if(chave===gAtual)return;gAtual=chave;
+  const G=$('graf');G.textContent='';if(!cod||st.modo!=='empresas'){$('gtx').textContent=cod?'':'Preencha o código na bolsa para ver o gráfico.';return}
+  const link=document.createElement('a');link.href='https://br.tradingview.com/symbols/BMFBOVESPA-'+cod+'/';link.target='_blank';link.rel='noopener';link.style.color='var(--sky)';link.textContent='Abrir '+cod+' no TradingView';
+  if(!location.hostname.endsWith('github.io')){
+    $('gtx').textContent='O gráfico de velas aparece na versão do site no GitHub. Aqui no Claude, a página não pode carregar gráficos de fora.';
+    const l2=document.createElement('a');l2.href='https://evpinvestimentos.github.io/investment/';l2.target='_blank';l2.rel='noopener';l2.style.cssText='color:var(--sky);display:block;margin-bottom:8px';l2.textContent='Abrir o site com o gráfico';G.append(l2,link);return}
+  $('gtx').textContent='Cada vela é um dia: a cor mostra se fechou em alta ou em baixa, e os riscos mostram a máxima e a mínima. As barras embaixo são o volume negociado e a linha é a média de preço. A cotação pode ter atraso. O gráfico mostra o que já aconteceu, não o que vai acontecer.';
+  const w=document.createElement('div');w.className='tradingview-widget-container';const i=document.createElement('div');i.className='tradingview-widget-container__widget';i.style.cssText='height:100%;width:100%';
+  const sc=document.createElement('script');sc.async=true;sc.src='https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
+  sc.textContent=JSON.stringify({autosize:true,symbol:'BMFBOVESPA:'+cod,interval:'D',range:'12M',timezone:'America/Sao_Paulo',theme:'dark',style:'1',locale:'br',backgroundColor:'#0a2540',withdateranges:true,allow_symbol_change:false,studies:['STD;SMA'],support_host:'https://www.tradingview.com'});
+  w.append(i,sc);G.append(w,link);
+}
+function rankEmp(sel){
+  const k=st.e.cri||'fiscal';$('ecri').value=k;
+  const val=c=>{const f=(+c.provisao||0)+(+c.disputas||0)+(+c.parcelado||0);if(k==='fiscal')return (tem(c.provisao)||tem(c.disputas))&&tem(c.lucro12)&&+c.lucro12>0?f/c.lucro12*12:null;if(k==='pl')return tem(c.mercado,c.lucro12)&&+c.lucro12>0&&+c.mercado>0?c.mercado/c.lucro12:null;if(k==='caixa')return !c.banco&&tem(c.caixaPeriodo,c.lucroPeriodo)&&+c.lucroPeriodo>0?c.caixaPeriodo/c.lucroPeriodo*100:null;return tem(c.lucroCresce)?+c.lucroCresce:null};
+  const up=k==='caixa'||k==='cresce',R=empresas().map(c=>({c,v:val(c)})).sort((a,b)=>(a.v===null)-(b.v===null)||(up?b.v-a.v:a.v-b.v)),vs=R.filter(x=>x.v!==null).map(x=>Math.abs(x.v)).sort((a,b)=>b-a),cap=vs.length>2&&vs[0]>vs[1]*2?vs[1]*1.25:vs[0]||1;let corte=false;
+  const fm=n=>k==='fiscal'?(n>=24?num(n/12)+' anos':num(n)+' meses'):k==='pl'?num(n)+' vezes':k==='caixa'?brl(n):(n<0?'− ':'+ ')+num(Math.abs(n))+'%';
+  $('eran').innerHTML=R.map(({c,v})=>{const lim=k==='fiscal'&&v!==null&&v/12>(+st.e.lim||0);if(v!==null&&Math.abs(v)>cap*1.001)corte=true;return '<div class="row"><div class="top"><button type="button" data-emp="'+esc(c.id)+'">'+esc(c.nome||'Sem nome')+(c===sel?' (aberta)':'')+'</button><span>'+(v===null?(c.banco&&k==='caixa'?'não se aplica':'sem dado'):fm(v))+(lim?' · fora do seu limite':'')+'</span></div>'+(v===null?'':'<div class="bar"><i style="background:'+(lim||v<0?'var(--pink)':'var(--sky)')+';width:'+Math.min(100,Math.abs(v)/cap*100)+'%"></i></div>')+'</div>'}).join('');
+  $('enot').textContent={fiscal:'Quanto menor, melhor. Disputa não é dívida confirmada.',pl:'Barato demais também pode ser aviso: o mercado pode esperar queda do lucro.',caixa:'Perto ou acima de R$ 100 é bom sinal.',cresce:'Um trimestre só não mostra tendência. Rosa é queda.'}[k]+(corte?' A maior barra foi cortada para caber.':'')+' Toque no nome para abrir a empresa.';
 }
 function formEmp(){const c=atual();$('eform').innerHTML=c&&st.e.minhas.includes(c)?'<p class="soft">Valores em R$ milhões, tirados do balanço.</p><div class="grid">'+CAMPOS.map(([k,l,t])=>'<label>'+l+'<input id="x-'+k+'" data-c="'+k+'" '+(t?'maxlength="120"':'type="number" step="any"')+' value="'+esc(c[k]??'')+'"></label>').join('')+'</div>':''}
 function modo(){
   const bo=st.modo!=='risco';
   for(const i of['abas','res','sofs'])$(i).hidden=bo;$('comp').hidden=bo&&st.modo!=='bancos';$('lliq').hidden=st.modo==='bancos';for(const i of['fbolsa','bolsa'])$(i).hidden=st.modo!=='bolsa';$('emp').hidden=st.modo!=='empresas';
   for(const i of['risco','bancos','empresas','bolsa'])$('m-'+i).setAttribute('aria-pressed',st.modo===i);
-  verBancos();if(st.modo==='bolsa')verBolsa();if(st.modo==='empresas'){verEmp();formEmp()}
+  verBancos();if(st.modo==='bolsa')verBolsa();if(st.modo==='empresas'){verEmp();formEmp()}else{gAtual='';$('graf').textContent=''}
 }
 function porB(){for(const i of BIDS)$(i).type==='checkbox'?$(i).checked=!!st.b[i]:$(i).value=st.b[i]}
 function resumoBanco(n){
@@ -312,6 +339,8 @@ for(const i of BIDS)$(i).addEventListener('input',()=>{st.b[i]=$(i).type==='chec
 $('conf').addEventListener('click',()=>{st.b.em=Date.now();verBolsa();salvar()});
 for(const i of['risco','bancos','empresas','bolsa'])$('m-'+i).addEventListener('click',()=>{st.modo=i;modo();salvar()});
 const nota=(k,v)=>{const c=atual();if(c){st.e.notas[c.id]={...st.e.notas[c.id],[k]:v};verEmp();salvar()}};
+$('ecri').addEventListener('change',()=>{st.e.cri=$('ecri').value;rankEmp(atual());salvar()});
+$('eran').addEventListener('click',e=>{const id=e.target.dataset.emp;if(!id)return;st.e.sel=id;verEmp();formEmp();salvar();$('emp').scrollIntoView()});
 $('esel').addEventListener('change',()=>{st.e.sel=$('esel').value;verEmp();formEmp();salvar()});
 $('elim').addEventListener('input',()=>{st.e.lim=$('elim').value;verEmp();salvar()});
 $('enp').addEventListener('change',()=>nota('np',$('enp').value));$('epl').addEventListener('input',()=>nota('plano',$('epl').value));
